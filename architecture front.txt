@@ -1,0 +1,101 @@
+src/
+├── app/
+│   ├── layout.tsx                 # Layout principal (theme, AuthProvider, fonts)
+│   ├── page.tsx                   # Page d'accueil (redirect selon auth)
+│   ├── login/
+│   │   └── page.tsx               # Page Login (utilise <LoginForm />)
+│   ├── register/
+│   │   └── page.tsx               # Page Register (utilise <RegisterForm />)
+│   └── dashboard/
+│       ├── layout.tsx             # Layout Dashboard (Sidebar + Header)
+│       ├── page.tsx               # Page Dashboard (stats + aperçu)
+│       ├── users/
+│       │   └── page.tsx           # Liste complète des utilisateurs
+│       └── profile/
+│           └── page.tsx           # Profil utilisateur connecté
+│
+├── components/
+│   ├── auth/
+│   │   ├── LoginForm.tsx          # Formulaire de connexion
+│   │   ├── RegisterForm.tsx       # Formulaire d'inscription
+│   │   ├── AuthCard.tsx           # Card wrapper pour forms auth
+│   │   └── ProtectedRoute.tsx     # HOC pour protéger les routes
+│   │
+│   ├── dashboard/
+│   │   ├── Sidebar.tsx            # Navigation latérale
+│   │   ├── Header.tsx             # Header (logout, profil, notifs)
+│   │   ├── UserList.tsx           # Table/Grille des utilisateurs
+│   │   ├── UserCard.tsx           # Carte utilisateur individuelle
+│   │   ├── UserProfile.tsx        # Affichage profil détaillé
+│   │   ├── UserStats.tsx          # Statistiques dashboard
+│   │   └── EmptyState.tsx         # État vide (pas de données)
+│   │
+│   ├── ui/                        # Design System (composants atomiques)
+│   │   ├── Button.tsx             # Bouton avec variants
+│   │   ├── Input.tsx              # Input avec validation
+│   │   ├── Textarea.tsx           # Textarea
+│   │   ├── Card.tsx               # Card container
+│   │   ├── Avatar.tsx             # Avatar utilisateur
+│   │   ├── Badge.tsx              # Badge (status, role, etc.)
+│   │   ├── Modal.tsx              # Modal/Dialog
+│   │   ├── Dropdown.tsx           # Dropdown menu
+│   │   ├── Tooltip.tsx            # Tooltip
+│   │   ├── Tabs.tsx               # Tabs navigation
+│   │   ├── Checkbox.tsx           # Checkbox
+│   │   ├── Switch.tsx             # Toggle switch
+│   │   ├── Select.tsx             # Select dropdown
+│   │   ├── Skeleton.tsx           # Loading skeleton
+│   │   ├── Divider.tsx            # Séparateur
+│   │   └── Label.tsx              # Label pour inputs
+│   │
+│   └── shared/
+│       ├── LoadingSpinner.tsx     # Spinner de chargement
+│       ├── ErrorMessage.tsx       # Message d'erreur inline
+│       └── PageTransition.tsx     # Framer Motion transitions
+│
+├── lib/
+│   ├── api/
+│   │   ├── apiClient.ts           # Axios/Fetch (baseURL, interceptors, auth)
+│   │   ├── authApi.ts             # login, register, logout, me
+│   │   └── userApi.ts             # getUsers, getUser, updateUser, deleteUser
+│   │
+│   ├── auth/
+│   │   ├── authService.ts         # JWT storage, parse user, refresh token
+│   │   └── authHelpers.ts         # isAuthenticated, getAuthHeader, etc.
+│   │
+│   ├── utils/
+│   │   ├── validators.ts          # Validation email, password, etc.
+│   │   ├── formatters.ts          # Date, currency, text formatters
+│   │   ├── storage.ts             # localStorage/sessionStorage helpers
+│   │   └── constants.ts           # API_URL, routes, roles, statuses
+│   │
+│   └── alerts/
+│       ├── alerts.ts              # SweetAlert2 modales (confirm, error, etc.)
+│       └── toast.ts               # Toast notifications
+│
+├── hooks/
+│   ├── useAuth.ts                 # Hook auth global (consomme AuthContext)
+│   ├── useUsers.ts                # Hook liste utilisateurs (fetch + cache)
+│   ├── useProfile.ts              # Hook profil utilisateur connecté
+│   ├── useLocalStorage.ts         # Hook state persistant
+│   └── useDebounce.ts             # Hook debounce (search, filter)
+│
+├── context/
+│   └── AuthContext.tsx            # Provider: user, token, login(), logout()
+│
+├── types/
+│   ├── auth.types.ts              # User, LoginCredentials, RegisterData
+│   ├── user.types.ts              # UserProfile, UserRole, UserStatus
+│   ├── api.types.ts               # ApiResponse, ApiError, PaginatedResponse
+│   └── common.types.ts            # Types génériques (ID, Timestamp, etc.)
+│
+├── config/
+│   ├── routes.ts                  # Map des routes (paths + metadata)
+│   └── swal.config.ts             # Config globale SweetAlert2 (theme, position)
+│
+├── middleware.ts                  # Middleware Next.js (protection routes)
+├── App.tsx
+├── Main.tsx
+│
+└── styles/
+    └── globals.css                # Tailwind + CSS custom + animations
